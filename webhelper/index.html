@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebHelper - Suporte Acadêmico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar" class="hidden">
+        <div class="logo">WebHelper</div>
+        <ul id="menu-items"></ul>
+        <button onclick="logout()">Sair</button>
+    </nav>
+
+    <main>
+        <section id="login-section" class="active">
+            <div class="login-card">
+                <h1>WebHelper</h1>
+                <h2>Suporte Acadêmico</h2>
+                <form id="login-form">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard-section">
+            <h2>Dashboard</h2>
+            <div id="stats-cards" class="grid"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;">
+                <div class="card">
+                    <h3 style="margin-bottom:16px;color:#2c3e50;">Chamados por Categoria</h3>
+                    <canvas id="grafico-categorias"></canvas>
+                </div>
+                <div class="card" style="display:flex;flex-direction:column;align-items:center;">
+                    <h3 style="margin-bottom:16px;color:#2c3e50;align-self:flex-start;">Distribuição por Status</h3>
+                    <canvas id="grafico-status"></canvas>
+                    <div id="legenda-status" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chamados-section">
+            <h2>Chamados</h2>
+            <div id="filtros-chamados" class="filtros"></div>
+            <div id="lista-chamados"></div>
+        </section>
+
+        <section id="novo-chamado-section">
+            <h2>Abrir Novo Chamado</h2>
+            <div class="card">
+                <form id="form-novo-chamado">
+                    <input type="text" id="chamado-titulo" placeholder="Título do chamado" required>
+                    <textarea id="chamado-descricao" placeholder="Descreva o problema detalhadamente"></textarea>
+                    <select id="chamado-categoria" required>
+                        <option value="">Selecione a categoria</option>
+                        <option value="Problema com laboratório">Problema com laboratório</option>
+                        <option value="Acesso a sistema">Acesso a sistema</option>
+                        <option value="Solicitação acadêmica">Solicitação acadêmica</option>
+                        <option value="Problema com equipamento">Problema com equipamento</option>
+                        <option value="Dúvida administrativa">Dúvida administrativa</option>
+                    </select>
+                    <select id="chamado-prioridade" required>
+                        <option value="">Prioridade</option>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Urgente">Urgente</option>
+                    </select>
+                    <button type="submit">Abrir Chamado</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="detalhe-chamado-section">
+            <div id="detalhe-content"></div>
+        </section>
+
+        <section id="usuarios-section">
+            <h2>Gerenciar Usuários</h2>
+            <div class="card">
+                <h3>Cadastrar Novo Usuário</h3>
+                <form id="form-usuario">
+                    <input type="text" id="user-nome" placeholder="Nome completo" required>
+                    <input type="email" id="user-email" placeholder="Email" required>
+                    <input type="password" id="user-senha" placeholder="Senha" required>
+                    <select id="user-role" required>
+                        <option value="">Tipo de usuário</option>
+                        <option value="aluno">Aluno</option>
+                        <option value="funcionario">Funcionário</option>
+                        <option value="administrador">Administrador</option>
+                    </select>
+                    <input type="text" id="user-matricula" placeholder="Matrícula ou ID Funcional" required>
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Matrícula</th></tr>
+                    </thead>
+                    <tbody id="tabela-usuarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="estoque-section">
+            <h2>Controle de Estoque</h2>
+            <div class="card">
+                <h3>Adicionar Item</h3>
+                <form id="form-estoque">
+                    <input type="text" id="estoque-nome" placeholder="Nome do item" required>
+                    <input type="number" id="estoque-qtd" placeholder="Quantidade" required>
+                    <select id="estoque-situacao" required>
+                        <option value="">Situação</option>
+                        <option value="Disponível">Disponível</option>
+                        <option value="Em uso">Em uso</option>
+                        <option value="Defeituoso">Defeituoso</option>
+                        <option value="Em manutenção">Em manutenção</option>
+                    </select>
+                    <input type="text" id="estoque-local" placeholder="Localização" required>
+                    <textarea id="estoque-obs" placeholder="Observação"></textarea>
+                    <button type="submit">Adicionar</button>
+                </form>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Item</th><th>Qtd</th><th>Situação</th><th>Local</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody id="tabela-estoque"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="notificacoes-section">
+            <h2>Notificações</h2>
+            <div id="lista-notificacoes"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

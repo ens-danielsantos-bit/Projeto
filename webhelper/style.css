@@ -1,0 +1,401 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f6fa;
+    color: #2c3e50;
+}
+
+#navbar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#navbar.hidden {
+    display: none;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #3498db;
+}
+
+#menu-items {
+    list-style: none;
+    flex: 1;
+}
+
+#menu-items li {
+    margin: 6px 0;
+}
+
+#menu-items a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+#menu-items a:hover,
+#menu-items a.active {
+    background: #34495e;
+}
+
+#navbar button {
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: auto;
+    width: 100%;
+}
+
+main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CORREÇÃO DO BUG: login escondido por padrão, só aparece com .active */
+#login-section {
+display: none;
+margin: 0;
+padding: 0;
+}
+
+#login-section.active {
+display: flex !important;
+justify-content: center;
+align-items: center;
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+margin: 0;
+padding: 0;
+}
+
+.login-card {
+background: white;
+padding: 40px;
+border-radius: 10px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+width: 100%;
+max-width: 400px;
+text-align: center;
+}
+
+.login-card h1 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.login-card h2 {
+    margin-bottom: 25px;
+    font-weight: normal;
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3498db;
+}
+
+.stat-label {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+.btn-success {
+    background: #27ae60;
+}
+
+.btn-success:hover {
+    background: #219a52;
+}
+
+.btn-danger {
+    background: #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-warning {
+    background: #f39c12;
+}
+
+.btn-warning:hover {
+    background: #d68910;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    margin-right: 6px;
+}
+
+.status-Aberto { background: #e74c3c; }
+.status-Em-análise { background: #f39c12; }
+.status-Em-atendimento { background: #3498db; }
+.status-Resolvido { background: #27ae60; }
+.status-Cancelado { background: #95a5a6; }
+
+.prioridade-Baixa { background: #27ae60; }
+.prioridade-Média { background: #f39c12; }
+.prioridade-Alta { background: #e74c3c; }
+.prioridade-Urgente { background: #8e44ad; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+    font-weight: 600;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.filtros {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.filtros select,
+.filtros input {
+    width: auto;
+    min-width: 180px;
+    margin: 0;
+}
+
+.chamado-card {
+    background: white;
+    border-left: 4px solid #3498db;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.chamado-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chamado-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.chamado-meta {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.chamado-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timeline {
+    border-left: 3px solid #3498db;
+    margin-left: 10px;
+    padding-left: 20px;
+    margin-top: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    background: #3498db;
+    border-radius: 50%;
+}
+
+.timeline-data {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+}
+
+.timeline-autor {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.timeline-acao {
+    margin-top: 6px;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    #navbar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+    #navbar .logo {
+        margin-bottom: 0;
+        flex: 1;
+    }
+    #menu-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+    }
+    main {
+        margin-left: 0;
+    }
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .filtros {
+        flex-direction: column;
+    }
+    .filtros select,
+    .filtros input {
+        width: 100%;
+    }
+}
